@@ -1,0 +1,6 @@
+{
+  "name": "Kalkulator Presisi",
+  "description": "Aplikasi kalkulator modern dengan tampilan bersih, hasil hitung langsung, mode ilmiah, riwayat perhitungan, dan konverter satuan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

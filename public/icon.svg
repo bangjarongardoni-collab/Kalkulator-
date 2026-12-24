@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221D16"/>
+      <stop offset="50%" stop-color="#171410"/>
+      <stop offset="100%" stop-color="#0D0B08"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="120" y1="90" x2="392" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D785"/>
+      <stop offset="45%" stop-color="#C99B2E"/>
+      <stop offset="100%" stop-color="#8F640C"/>
+    </linearGradient>
+    <linearGradient id="eqGrad" x1="274" y1="274" x2="376" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5C158"/>
+      <stop offset="100%" stop-color="#9A6D10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed dark obsidian background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle gold outer hairline -->
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#goldGrad)" stroke-width="4" opacity="0.35"/>
+
+  <!-- Inner calculator plate -->
+  <rect x="96" y="96" width="320" height="320" rx="52" fill="#1C1812" stroke="url(#goldGrad)" stroke-width="10"/>
+
+  <!-- Cross hairline dividers -->
+  <line x1="256" y1="126" x2="256" y2="386" stroke="#C99B2E" stroke-width="4" opacity="0.28"/>
+  <line x1="126" y1="256" x2="386" y2="256" stroke="#C99B2E" stroke-width="4" opacity="0.28"/>
+
+  <!-- Top-left: Plus -->
+  <g stroke="url(#goldGrad)" stroke-width="16" stroke-linecap="round">
+    <line x1="191" y1="162" x2="191" y2="220"/>
+    <line x1="162" y1="191" x2="220" y2="191"/>
+  </g>
+
+  <!-- Top-right: Minus -->
+  <line x1="294" y1="191" x2="352" y2="191" stroke="url(#goldGrad)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Bottom-left: Multiply -->
+  <g stroke="url(#goldGrad)" stroke-width="16" stroke-linecap="round">
+    <line x1="168" y1="298" x2="214" y2="344"/>
+    <line x1="214" y1="298" x2="168" y2="344"/>
+  </g>
+
+  <!-- Bottom-right: Gold Equals medallion -->
+  <rect x="276" y="276" width="100" height="100" rx="28" fill="url(#eqGrad)"/>
+  <g stroke="#FFFDF7" stroke-width="14" stroke-linecap="round">
+    <line x1="302" y1="312" x2="350" y2="312"/>
+    <line x1="302" y1="340" x2="350" y2="340"/>
+  </g>
+</svg>
