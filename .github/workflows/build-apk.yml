@@ -104,16 +104,76 @@ jobs:
           XML
           fi
 
+      - name: Check release signing secrets
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Signed Release APK & AAB
+        if: steps.signing.outputs.enabled == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks" \
+            -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+      - name: Clean up keystore
+        if: always() && steps.signing.outputs.enabled == 'true'
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Prepare signed artifacts
+        if: steps.signing.outputs.enabled == 'true'
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Kalkulator-release.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab Kalkulator-release.aab
+
+      - name: Upload Signed Release APK
+        if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kalkulator-Release-APK
+          path: Kalkulator-release.apk
+          retention-days: 30
+
+      - name: Upload Play Store AAB
+        if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kalkulator-PlayStore-AAB
+          path: Kalkulator-release.aab
+          retention-days: 30
+
       - name: Build Debug APK
+        if: steps.signing.outputs.enabled != 'true'
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Prepare APK artifact
+      - name: Prepare Debug APK artifact
+        if: steps.signing.outputs.enabled != 'true'
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Kalkulator.apk
 
       - name: Upload Kalkulator APK
+        if: steps.signing.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: Kalkulator-APK

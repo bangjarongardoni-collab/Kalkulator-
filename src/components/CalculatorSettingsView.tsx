@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { PercentMode } from '../utils/calculatorEngine';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface CalculatorSettingsViewProps {
   percentMode: PercentMode;
@@ -156,8 +155,6 @@ export const CalculatorSettingsView: React.FC<CalculatorSettingsViewProps> = ({
               </div>
             </button>
           </div>
-
-          <PWAInstallButton variant="card" />
         </div>
       </div>
     </div>
