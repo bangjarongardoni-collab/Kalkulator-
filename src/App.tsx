@@ -630,47 +630,49 @@ export default function App() {
         {/* Left / Primary Calculator Column */}
         <div className="relative flex flex-col flex-1 lg:border-r lg:border-[#E6DEC8] dark:lg:border-[#2C2519] bg-[#FCFBF8] dark:bg-[#14120F]">
           {/* Top App Bar: Luxury Obsidian & Champagne Gold */}
-          <header className="h-[56px] pl-5 pr-3 bg-[#171410] dark:bg-[#0D0B08] border-b border-[#C89D3C]/35 text-[#FBF8F1] flex items-center justify-between shrink-0 select-none">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <h1 className="text-[20px] font-medium tracking-tight text-[#FBF8F1] whitespace-nowrap truncate">
-                Kalkulator
-              </h1>
-            </div>
+          <header className="pt-[var(--safe-top)] lg:pt-0 bg-[#171410] dark:bg-[#0D0B08] border-b border-[#C89D3C]/35 text-[#FBF8F1] shrink-0 select-none">
+            <div className="h-[56px] pl-5 pr-3 flex items-center justify-between">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <h1 className="text-[20px] font-medium tracking-tight text-[#FBF8F1] whitespace-nowrap truncate">
+                  Kalkulator
+                </h1>
+              </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <PWAInstallButton variant="icon" />
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveToolTab('history');
-                  setMobileSheetOpen(true);
-                }}
-                aria-label="Buka riwayat perhitungan"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/30 bg-[#231E17] hover:border-[#E5C158]/70 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
-              >
-                <HistoryIcon className="w-[19px] h-[19px] text-[#E5C158]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSettingsOpen(true)}
-                aria-label="Pengaturan kalkulator"
-                aria-expanded={settingsOpen}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/30 bg-[#231E17] hover:border-[#E5C158]/70 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
-              >
-                <svg
-                  width="16"
-                  height="18"
-                  viewBox="0 0 16 18"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
+              <div className="flex items-center gap-1.5 shrink-0">
+                <PWAInstallButton variant="icon" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveToolTab('history');
+                    setMobileSheetOpen(true);
+                  }}
+                  aria-label="Buka riwayat perhitungan"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/30 bg-[#231E17] hover:border-[#E5C158]/70 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
                 >
-                  <path d="M8 1.5L10.3 3.8L8 6.1L5.7 3.8L8 1.5Z" fill="#E5C158" />
-                  <path d="M8 6.7L10.6 9L8 11.3L5.4 9L8 6.7Z" fill="#E5C158" />
-                  <path d="M8 11.9L10.3 14.2L8 16.5L5.7 14.2L8 11.9Z" fill="#E5C158" />
-                </svg>
-              </button>
+                  <HistoryIcon className="w-[19px] h-[19px] text-[#E5C158]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(true)}
+                  aria-label="Pengaturan kalkulator"
+                  aria-expanded={settingsOpen}
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/30 bg-[#231E17] hover:border-[#E5C158]/70 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
+                >
+                  <svg
+                    width="16"
+                    height="18"
+                    viewBox="0 0 16 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 1.5L10.3 3.8L8 6.1L5.7 3.8L8 1.5Z" fill="#E5C158" />
+                    <path d="M8 6.7L10.6 9L8 11.3L5.4 9L8 6.7Z" fill="#E5C158" />
+                    <path d="M8 11.9L10.3 14.2L8 16.5L5.7 14.2L8 11.9Z" fill="#E5C158" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </header>
 

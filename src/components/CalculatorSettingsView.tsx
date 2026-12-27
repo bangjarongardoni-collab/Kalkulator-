@@ -24,22 +24,24 @@ export const CalculatorSettingsView: React.FC<CalculatorSettingsViewProps> = ({
         className="w-full h-full lg:h-auto lg:max-h-[90vh] lg:max-w-[440px] bg-[#F7F3EA] dark:bg-[#12100D] text-[#1C1812] dark:text-[#F7F3E8] lg:rounded-2xl lg:border lg:border-[#DFCFA8] dark:lg:border-[#342C1E] lg:shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Top Bar: Luxury Obsidian & Champagne Gold */}
-        <header className="relative h-[56px] px-3 bg-[#171410] dark:bg-[#0D0B08] border-b border-[#C89D3C]/35 text-[#FBF8F1] flex items-center justify-center shrink-0 select-none">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Kembali ke kalkulator"
-            className="absolute left-3 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/35 bg-[#231E17] hover:border-[#E5C158]/75 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
-          >
-            <ArrowLeft className="w-[18px] h-[18px] text-[#E5C158]" />
-          </button>
-          <h2 className="text-[19px] font-medium tracking-tight text-[#FBF8F1]">
-            Kalkulator
-          </h2>
+        <header className="pt-[var(--safe-top)] lg:pt-0 bg-[#171410] dark:bg-[#0D0B08] border-b border-[#C89D3C]/35 text-[#FBF8F1] shrink-0 select-none">
+          <div className="relative h-[56px] px-3 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Kembali ke kalkulator"
+              className="absolute left-3 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full border border-[#C89D3C]/35 bg-[#231E17] hover:border-[#E5C158]/75 hover:bg-[#2B251B] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158]"
+            >
+              <ArrowLeft className="w-[18px] h-[18px] text-[#E5C158]" />
+            </button>
+            <h2 className="text-[19px] font-medium tracking-tight text-[#FBF8F1]">
+              Kalkulator
+            </h2>
+          </div>
         </header>
 
         {/* Scrollable Settings Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-5">
+        <div className="flex-1 overflow-y-auto px-4 pt-5 pb-[calc(1.25rem+var(--safe-bottom))]">
           <p className="px-1 mb-2.5 text-[13px] font-semibold tracking-tight text-[#7A6F5A] dark:text-[#B5A88F]">
             Penambahan dan pengurangan persen
           </p>

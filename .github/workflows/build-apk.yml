@@ -104,6 +104,35 @@ jobs:
           XML
           fi
 
+      - name: Style Android system bars
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          styles_path = "android/app/src/main/res/values/styles.xml"
+          if os.path.exists(styles_path):
+              tree = ET.parse(styles_path)
+              root = tree.getroot()
+              updates = {
+                  "android:windowBackground": "#171410",
+                  "android:statusBarColor": "#171410",
+                  "android:windowLightStatusBar": "false",
+                  "android:navigationBarColor": "#171410",
+              }
+              for style in root.findall("style"):
+                  if style.get("name") in ("AppTheme.NoActionBar", "AppTheme"):
+                      existing = {item.get("name"): item for item in style.findall("item")}
+                      for key, val in updates.items():
+                          if key in existing:
+                              existing[key].text = val
+                          else:
+                              el = ET.SubElement(style, "item", {"name": key})
+                              el.text = val
+              ET.indent(tree, space="    ")
+              tree.write(styles_path, encoding="utf-8", xml_declaration=True)
+          PY
+
       - name: Check release signing secrets
         id: signing
         env:

@@ -64,7 +64,7 @@ export const CalculatorKeypad: React.FC<CalculatorKeypadProps> = ({
     'text-[29px] sm:text-[31px] font-normal text-[#94680E] dark:text-[#E5C158]';
 
   return (
-    <div className="flex flex-col border-t border-[#E6DEC8] dark:border-[#2C2519]">
+    <div className="flex flex-col border-t border-[#E6DEC8] dark:border-[#2C2519] bg-[#FCFBF8] dark:bg-[#14120F] pb-[var(--safe-bottom)] lg:pb-0">
       {/* Memory, Constants & Quick Preferences Bar (toggled by three-diamond button) */}
       {showExtraBar && (
         <div className="flex flex-col border-b border-[#E6DEC8] dark:border-[#2C2519]">
